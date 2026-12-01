@@ -328,6 +328,8 @@ fbq('track','ViewContent',{content_name:'Catalogo Polos593',content_category:'Fa
           <div class="combo"><div><b>3 camisas formales</b><small>Lisas, mezcla colores y tallas · envío gratis</small></div><span class="p">$95</span></div>
           <div class="combo"><div><b>3 polos</b><small>Cualquier modelo o marca · envío gratis</small></div><span class="p">$75</span></div>
           <div class="combo"><div><b>3 gorras</b><small>Mezcla colores, envío aparte</small></div><span class="p">$30</span></div>
+          <div class="combo"><div><b>Kit amigo secreto</b><small>Gorra + medias con osito, envío aparte</small></div><span class="p">$15</span></div>
+          <div class="combo"><div><b>2 pares de medias</b><small>Mezcla colores, envío aparte</small></div><span class="p">$10</span></div>
         </div>
       </section>
 
@@ -724,7 +726,7 @@ function renderPDP(p, i){
   $('pdpTallas').hidden=!!p.unica; $('pdpExtra').style.visibility = (p.tallas||TALLAS).some(t=>EXTRA.includes(t)) ? '' : 'hidden';
   $('pdpColores').hidden=!!p.perfume;
   const note=$('pdpNote');
-  if(p.perfume&&p.antes){ note.hidden=false; note.textContent='Es un tester, con el frasco completo. Precio regular tachado.'; } else if(p.combo){ note.hidden=false; note.textContent = ({camisa:'Lleva 3 camisas formales por $95 con envío gratis. Puedes mezclar colores y tallas.', rayada:'Puedes mezclar colores y tallas en tu pedido.', polo:'Lleva 3 polos por $75 con envío gratis. Puedes mezclar modelos y marcas.'}[p.combo]); } else note.hidden=true;
+  if(p.perfume&&p.antes){ note.hidden=false; note.textContent='Es un tester, con el frasco completo. Precio regular tachado.'; } else if(p.id==='gorra'||p.id==='medias'){ note.hidden=false; note.textContent='Kit amigo secreto: gorra + medias por $15. También 3 gorras por $30 y 2 pares de medias por $10. Envío aparte o retiro gratis en el showroom.'; } else if(p.combo){ note.hidden=false; note.textContent = ({camisa:'Lleva 3 camisas formales por $95 con envío gratis. Puedes mezclar colores y tallas.', rayada:'Puedes mezclar colores y tallas en tu pedido.', polo:'Lleva 3 polos por $75 con envío gratis. Puedes mezclar modelos y marcas.'}[p.combo]); } else note.hidden=true;
   $('pdpSw').innerHTML=p.colores.map((c,n)=>`<button role="radio" aria-checked="${n===cur.i}" aria-pressed="${n===cur.i}" aria-label="${c.color}" title="${c.color}" style="background:${c.hex}" data-i="${n}"></button>`).join('');
   $('pdpSizes').innerHTML=(p.tallas||TALLAS).map(t=>`<button role="radio" aria-checked="false" aria-pressed="false" data-t="${t}">${t}${EXTRA.includes(t)?'<small>+$5</small>':''}</button>`).join('');
   $('pdpDetails').innerHTML=p.detalles.map(d=>`<span>${d}</span>`).join('');
@@ -844,23 +846,31 @@ const pagaEnvio = () => cart.length>0 && nCombo('camisa')<3 && nCombo('polo')<3;
 let ENVIO='envio';
 try{ ENVIO=sessionStorage.getItem('p593_envio')==='retiro'?'retiro':'envio'; }catch(e){}
 const PRECIO_3_GORRAS=30, PRECIO_3_CAMISAS=95, PRECIO_3_POLOS=75;
+// Navidad (1 dic 2026, aprobado por Homero): kit amigo secreto gorra + medias $15 y 2 pares de medias $10, envío aparte.
+const PRECIO_KIT=15, PRECIO_2_MEDIAS=10;
 function total(){
   const g={camisa:{n:0}, polo:{n:0}, rayada:{n:0}};
-  let sin=0, suelto=0, recargo=0, nGor=0, pGor=0; const polos=[];
-  cart.forEach(it=>{ sin+=it.precio; if(it.combo && g[it.combo]){ g[it.combo].n++; if(it.combo==='polo') polos.push(it.base); recargo+=it.precio-it.base; } else if(it.id==='gorra'){ nGor++; pGor=it.base||it.precio; } else suelto+=it.precio; });
+  let sin=0, suelto=0, recargo=0, nGor=0, pGor=0, nMed=0; const polos=[];
+  cart.forEach(it=>{ sin+=it.precio; if(it.combo && g[it.combo]){ g[it.combo].n++; if(it.combo==='polo') polos.push(it.base); recargo+=it.precio-it.base; } else if(it.id==='gorra'){ nGor++; pGor=it.base||it.precio; } else if(it.id==='medias'){ nMed++; } else suelto+=it.precio; });
   const promos=[], falta=[];
   polos.sort((a,b)=>a-b);
-  const tc=Math.floor(g.camisa.n/3), tp=Math.floor(g.polo.n/3), tg=Math.floor(nGor/3), rg=nGor%3;
+  const tc=Math.floor(g.camisa.n/3), tp=Math.floor(g.polo.n/3);
+  const pm=PRECIO_MEDIAS, costoGM=k=>{ const gg=nGor-k, mm=nMed-k; return k*PRECIO_KIT+Math.floor(gg/3)*PRECIO_3_GORRAS+(gg%3)*(pGor||PRECIO_GORRA)+Math.floor(mm/2)*PRECIO_2_MEDIAS+(mm%2)*pm; };
+  let kits=0; for(let k=1;k<=Math.min(nGor,nMed);k++) if(costoGM(k)<costoGM(kits)) kits=k;
+  const tg=Math.floor((nGor-kits)/3), rg=(nGor-kits)%3, tm=Math.floor((nMed-kits)/2), rm=(nMed-kits)%2;
   const rc=g.camisa.n%3, rp=g.polo.n%3;
   const sueltos=polos.slice(0,rp);            // los polos fuera del 3x: los más baratos
-  let t=suelto+recargo+tc*PRECIO_3_CAMISAS+tp*PRECIO_3_POLOS+rc*34.99+sueltos.reduce((x,y)=>x+y,0)+g.rayada.n*39.90+tg*PRECIO_3_GORRAS+rg*pGor;
+  let t=suelto+recargo+tc*PRECIO_3_CAMISAS+tp*PRECIO_3_POLOS+rc*34.99+sueltos.reduce((x,y)=>x+y,0)+g.rayada.n*39.90+costoGM(kits);
   if(tc) promos.push(`3 camisas formales por $95${tc>1?' ×'+tc:''}`);
   if(tp) promos.push(`3 polos por $75${tp>1?' ×'+tp:''}`);
   if(tg) promos.push(`3 gorras por $30${tg>1?' ×'+tg:''}`);
+  if(kits) promos.push(`Kit gorra + medias por $15${kits>1?' ×'+kits:''}`);
+  if(tm) promos.push(`2 pares de medias por $10${tm>1?' ×'+tm:''}`);
   const conEnvio = !tc && !tp && ENVIO!=='retiro';
   if(rc) falta.push(`Agrega ${3-rc} ${3-rc>1?'camisas formales':'camisa formal'} más: 3 por $95`+(conEnvio?' y envío gratis.':'.'));
   if(rp) falta.push(`Agrega ${3-rp} ${3-rp>1?'polos':'polo'} más: 3 por $75`+(conEnvio?' y envío gratis.':'.'));
-  if(rg) falta.push(`Agrega ${3-rg} ${3-rg>1?'gorras':'gorra'} más: 3 por $30.`);
+  if(rg && !rm && !kits) falta.push(rg===1 ? 'Agrega unas medias: kit gorra + medias por $15.' : `Agrega ${3-rg} gorra más: 3 por $30.`);
+  if(rm && !rg) falta.push(nGor ? 'Agrega 1 par de medias más: 2 por $10.' : 'Agrega otro par: 2 por $10, o una gorra: kit gorra + medias por $15.');
   const ahorro=Math.max(0,Math.round((sin-t)*100)/100);
   let envio=0;
   if(pagaEnvio()){ envio = ENVIO==='retiro'?0:5; t+=envio; }
