@@ -306,7 +306,7 @@ fbq('track','ViewContent',{content_name:'Catalogo Polos593',content_category:'Fa
         </a>
         <a class="door wide door-perf" href="#/perfumes">
           <img src="img/m/assets/perfumes/perfume-sauvage-1.webp" alt="Perfume en el showroom" loading="lazy"/>
-          <span class="door-txt"><span class="door-word cond">Perfumes</span><span class="door-sub">Black Friday: hasta 37 % menos</span><span class="door-go">Ver perfumes</span></span>
+          <span class="door-txt"><span class="door-word cond">Perfumes</span><span class="door-sub">Testers con el frasco completo</span><span class="door-go">Ver perfumes</span></span>
         </a>
       </div>
 
@@ -323,21 +323,17 @@ fbq('track','ViewContent',{content_name:'Catalogo Polos593',content_category:'Fa
       </section>
 
       <section class="combos" aria-label="Combos">
-        <div><h2 class="cond" id="comboTit">Lleva 3 y paga menos</h2><p style="margin-top:8px;opacity:.85" id="comboSub">El descuento se aplica solo en tu pedido.</p></div>
+        <div><h2 class="cond" id="comboTit">Lleva 3 y paga menos</h2><p style="margin-top:8px;opacity:.85" id="comboSub">Con 3 camisas formales o 3 polos el envío es gratis. El descuento se aplica solo en tu pedido.</p></div>
         <div class="combo-list">
-          <div class="combo"><div><b>Envío gratis</b><small>Llevando 2 productos o más (sin contar gorras)</small></div><span class="p">Gratis</span></div>
-          <div class="combo"><div><b>3 camisas formales</b><small>Llanas, mezcla colores y tallas</small></div><span class="p">$95</span></div>
-          <div class="combo"><div><b>Camisa + polo</b><small>Camisa formal y cualquier polo</small></div><span class="p">$58</span></div>
-          <div class="combo"><div><b>2 camisas rayadas</b><small>Mezcla colores</small></div><span class="p">$79</span></div>
-          <div class="combo"><div><b>2 polos</b><small>Cualquier modelo o marca</small></div><span class="p">$53</span></div>
-          <div class="combo"><div><b>3 polos</b><small>Cualquier modelo o marca</small></div><span class="p">$69.99</span></div>
+          <div class="combo"><div><b>3 camisas formales</b><small>Lisas, mezcla colores y tallas · envío gratis</small></div><span class="p">$95</span></div>
+          <div class="combo"><div><b>3 polos</b><small>Cualquier modelo o marca · envío gratis</small></div><span class="p">$75</span></div>
           <div class="combo"><div><b>3 gorras</b><small>Mezcla colores, envío aparte</small></div><span class="p">$30</span></div>
         </div>
       </section>
 
       <section class="band" aria-label="Lo nuevo">
-        <h2 class="cond">Perfumes en Black Friday</h2>
-        <p class="lead">Testers con el frasco completo: los más pedidos, con precio rebajado hasta el 30 de noviembre. <a href="#/perfumes">Ver los 74</a></p>
+        <h2 class="cond">Perfumes tester</h2>
+        <p class="lead">Testers con el frasco completo: los más pedidos. <a href="#/perfumes">Ver los 74</a></p>
         <div class="rail" id="railNuevo"></div>
       </section>
 
@@ -351,7 +347,7 @@ fbq('track','ViewContent',{content_name:'Catalogo Polos593',content_category:'Fa
             <li>Despachamos tu pedido y te enviamos la guía.</li>
           </ol>
           <div class="where">
-            <div><h3>Envíos a todo el Ecuador</h3><p>Por Servientrega: $5 con un solo producto o solo gorras, gratis desde 2 productos (sin contar gorras) hasta el 30 de noviembre. Llega en 24 horas. Contra entrega: $7, entre 24 y 48 horas según el lugar; no se puede probar antes de pagar. Retiro gratis en el showroom.</p></div>
+            <div><h3>Envíos a todo el Ecuador</h3><p>Por Servientrega: $5 a todo el país, gratis llevando 3 camisas formales o 3 polos. Llega en 24 horas. Contra entrega: $7, entre 24 y 48 horas según el lugar; no se puede probar antes de pagar. Retiro gratis en el showroom.</p></div>
             <div><h3>Cambios</h3><p>Sí hacemos cambios. Los envíos del cambio los paga el cliente. Escríbenos por WhatsApp y te indicamos cómo.</p></div>
           </div>
         </div>
@@ -436,7 +432,7 @@ fbq('track','ViewContent',{content_name:'Catalogo Polos593',content_category:'Fa
         <button type="button" class="chip" data-envio="envio" aria-pressed="true">Envío $5.00</button>
         <button type="button" class="chip" data-envio="retiro" aria-pressed="false">Retiro en showroom</button>
       </div>
-      <div style="font-size:13px;opacity:.75;margin-top:6px">Llevando 2 productos o más (sin contar gorras), el envío es gratis hasta el 30 de noviembre. Contra entrega: el envío es de $7 y se coordina por WhatsApp.</div>
+      <div style="font-size:13px;opacity:.75;margin-top:6px">Llevando 3 camisas formales o 3 polos, el envío es gratis. Contra entrega: el envío es de $7 y se coordina por WhatsApp.</div>
     </div>
     <p class="cart-pay"><svg class="ph" aria-hidden="true"><use href="#i-shield-check"/></svg><span>Transferencia, contra entrega o tarjeta (5 % de recargo). Al confirmar tu pedido te enviamos los datos por WhatsApp.</span></p>
     <div class="tot"><span>Total estimado</span><span id="cartTot">$0.00</span></div>
@@ -705,7 +701,7 @@ function renderSeg(seg, cat){
   const una = S.cats.length===1;
   $('chips').hidden = una;
   $('chips').innerHTML = una ? '' : chip('Todo','#/'+seg,!cat)+S.cats.map(c=>chip(c,`#/${seg}/${c}`,cat===c)).join('');
-  const promo = seg==='perfumes' ? '<p class="seg-promo">Todos los perfumes son tester, con el frasco completo.'+(Date.now()<BF_HASTA ? ' Black Friday: precios rebajados hasta el 30 de noviembre.' : '')+'</p>' : '';
+  const promo = seg==='perfumes' ? '<p class="seg-promo">Todos los perfumes son tester, con el frasco completo.'+'</p>' : '';
   $('segBody').innerHTML = promo + (cat?[cat]:S.cats).map(c=>`${una?'':`<h2 class="cat-title cond">${c}</h2>`}<div class="grid">${P.filter(p=>p.seg===seg&&(c==='Más pedidos'?p.top:p.cat===c&&!(p.top&&!cat))).map(card).join('')}</div>`).join('');
 }
 
@@ -722,7 +718,7 @@ function renderPDP(p, i){
   $('pdpTallas').hidden=!!p.unica; $('pdpExtra').style.visibility = (p.tallas||TALLAS).some(t=>EXTRA.includes(t)) ? '' : 'hidden';
   $('pdpColores').hidden=!!p.perfume;
   const note=$('pdpNote');
-  if(p.perfume&&p.antes){ note.hidden=false; note.textContent='Es un tester, con el frasco completo. Precio Black Friday hasta el 30 de noviembre. Precio regular tachado. Llevando 2 productos, envío gratis.'; } else if(p.combo){ note.hidden=false; note.textContent = ({camisa:'Lleva 3 camisas formales por $95, o camisa + polo por $58. Puedes mezclar colores.', rayada:'Lleva 2 camisas rayadas por $79. Puedes mezclar colores.', polo:'Lleva 2 polos por $53, 3 por $69.99 o camisa + polo por $58. Puedes mezclar modelos y marcas.'}[p.combo]) + ' Envío gratis llevando 2 productos, hasta el lunes 30.'; } else note.hidden=true;
+  if(p.perfume&&p.antes){ note.hidden=false; note.textContent='Es un tester, con el frasco completo. Precio regular tachado.'; } else if(p.combo){ note.hidden=false; note.textContent = ({camisa:'Lleva 3 camisas formales por $95 con envío gratis. Puedes mezclar colores y tallas.', rayada:'Puedes mezclar colores y tallas en tu pedido.', polo:'Lleva 3 polos por $75 con envío gratis. Puedes mezclar modelos y marcas.'}[p.combo]); } else note.hidden=true;
   $('pdpSw').innerHTML=p.colores.map((c,n)=>`<button role="radio" aria-checked="${n===cur.i}" aria-pressed="${n===cur.i}" aria-label="${c.color}" title="${c.color}" style="background:${c.hex}" data-i="${n}"></button>`).join('');
   $('pdpSizes').innerHTML=(p.tallas||TALLAS).map(t=>`<button role="radio" aria-checked="false" aria-pressed="false" data-t="${t}">${t}${EXTRA.includes(t)?'<small>+$5</small>':''}</button>`).join('');
   $('pdpDetails').innerHTML=p.detalles.map(d=>`<span>${d}</span>`).join('');
@@ -834,45 +830,34 @@ $('addBtn').addEventListener('click',()=>{
   $('pdpHint').textContent= p.perfume ? `Agregado: perfume ${p.nombre}.` : `Agregado: ${p.nombre} ${c.color}, talla ${talla}.`;
   if(typeof fbq!=='undefined') fbq('track','AddToCart',{content_name:p.nombre+' '+c.color,value:precioCon(p.precio,talla),currency:'USD'});
 });
-// Combos (21 nov 2026, pedido de Homero): 3 camisas formales (lisas) $95, 3 polos $69.99, 3 gorras $30 (desde 26 nov; antes $25).
-// Envío gratis desde 2 productos SIN contar gorras (25 nov 2026, pedido de Homero: el 3 por $25 paga envío aparte); si no, $5 a todo el país; retiro en showroom gratis.
-const pagaEnvio = () => cart.length>0 && cart.filter(it=>it.id!=='gorra').length<2;
+// Promos permanentes (1 dic 2026, pedido de Homero; se acabó Black Friday): 3 camisas formales $95 y 3 polos $75,
+// los dos con envío gratis. 3 gorras $30 con envío aparte. Sin combo: envío $5 a todo el país; retiro en showroom gratis.
+const nCombo = k => cart.filter(it=>it.combo===k).length;
+const pagaEnvio = () => cart.length>0 && nCombo('camisa')<3 && nCombo('polo')<3;
 // Ya NO hay gorra de regalo ni 10 % en perfumes. El recargo de tallas grandes se mantiene.
 let ENVIO='envio';
 try{ ENVIO=sessionStorage.getItem('p593_envio')==='retiro'?'retiro':'envio'; }catch(e){}
-const PRECIO_3_GORRAS=30, PRECIO_3_CAMISAS=95, PRECIO_3_POLOS=69.99;
-// Black weekend (27 nov 2026, pedido de Homero): camisa + polo $58, 2 polos $53 (los $3 del envío van adentro), 2 rayadas $79. Hasta el lunes 30 (BF_HASTA).
-const PRECIO_CAMISA_POLO=58, PRECIO_2_POLOS=53, PRECIO_2_RAYADAS=79;
+const PRECIO_3_GORRAS=30, PRECIO_3_CAMISAS=95, PRECIO_3_POLOS=75;
 function total(){
   const g={camisa:{n:0}, polo:{n:0}, rayada:{n:0}};
   let sin=0, suelto=0, recargo=0, nGor=0, pGor=0; const polos=[];
   cart.forEach(it=>{ sin+=it.precio; if(it.combo && g[it.combo]){ g[it.combo].n++; if(it.combo==='polo') polos.push(it.base); recargo+=it.precio-it.base; } else if(it.id==='gorra'){ nGor++; pGor=it.base||it.precio; } else suelto+=it.precio; });
-  const promos=[], falta=[], bf=Date.now()<BF_HASTA;
+  const promos=[], falta=[];
   polos.sort((a,b)=>a-b);
   const tc=Math.floor(g.camisa.n/3), tp=Math.floor(g.polo.n/3), tg=Math.floor(nGor/3), rg=nGor%3;
-  let rc=g.camisa.n%3, rp=g.polo.n%3;
+  const rc=g.camisa.n%3, rp=g.polo.n%3;
   const sueltos=polos.slice(0,rp);            // los polos fuera del 3x: los más baratos
-  const cp = bf ? Math.min(rc,rp) : 0;        // camisa + polo
-  rc-=cp; const restoPolos=sueltos.slice(cp); rp=restoPolos.length;
-  const dosPolos = bf && rp===2;
-  const tr = bf ? Math.floor(g.rayada.n/2) : 0, rr = g.rayada.n - tr*2;
-  let t=suelto+recargo+tc*PRECIO_3_CAMISAS+tp*PRECIO_3_POLOS+cp*PRECIO_CAMISA_POLO+rc*34.99
-       +(dosPolos?PRECIO_2_POLOS:restoPolos.reduce((x,y)=>x+y,0))+tr*PRECIO_2_RAYADAS+rr*39.90+tg*PRECIO_3_GORRAS+rg*pGor;
+  let t=suelto+recargo+tc*PRECIO_3_CAMISAS+tp*PRECIO_3_POLOS+rc*34.99+sueltos.reduce((x,y)=>x+y,0)+g.rayada.n*39.90+tg*PRECIO_3_GORRAS+rg*pGor;
   if(tc) promos.push(`3 camisas formales por $95${tc>1?' ×'+tc:''}`);
-  if(tp) promos.push(`3 polos por $69.99${tp>1?' ×'+tp:''}`);
-  if(cp) promos.push(`Camisa + polo por $58${cp>1?' ×'+cp:''}`);
-  if(dosPolos) promos.push('2 polos por $53');
-  if(tr) promos.push(`2 camisas rayadas por $79${tr>1?' ×'+tr:''}`);
+  if(tp) promos.push(`3 polos por $75${tp>1?' ×'+tp:''}`);
   if(tg) promos.push(`3 gorras por $30${tg>1?' ×'+tg:''}`);
-  if(rc) falta.push(`Agrega ${3-rc} ${3-rc>1?'camisas formales':'camisa formal'} más: 3 por $95.`+(bf&&rc===1?' O agrega un polo: camisa + polo $58.':''));
-  if(rp===1) falta.push(bf ? 'Agrega 1 polo más: 2 por $53, o una camisa formal: camisa + polo $58.' : 'Agrega 2 polos más: 3 por $69.99.');
-  else if(rp===2) falta.push('Agrega 1 polo más: 3 por $69.99.');
-  if(bf && rr) falta.push('Agrega 1 camisa rayada más: 2 por $79.');
+  const conEnvio = !tc && !tp && ENVIO!=='retiro';
+  if(rc) falta.push(`Agrega ${3-rc} ${3-rc>1?'camisas formales':'camisa formal'} más: 3 por $95`+(conEnvio?' y envío gratis.':'.'));
+  if(rp) falta.push(`Agrega ${3-rp} ${3-rp>1?'polos':'polo'} más: 3 por $75`+(conEnvio?' y envío gratis.':'.'));
   if(rg) falta.push(`Agrega ${3-rg} ${3-rg>1?'gorras':'gorra'} más: 3 por $30.`);
   const ahorro=Math.max(0,Math.round((sin-t)*100)/100);
   let envio=0;
-  if(pagaEnvio()){ envio = ENVIO==='retiro'?0:5; t+=envio; const nOtros=cart.length-nGor;
-    if(ENVIO!=='retiro' && !(rp===1 && bf)) falta.push(nOtros===1 ? 'Agrega 1 producto más y el envío es gratis (las gorras no cuentan).' : 'Envío gratis llevando 2 productos que no sean gorras.'); }
+  if(pagaEnvio()){ envio = ENVIO==='retiro'?0:5; t+=envio; }
   else if(cart.length) promos.push('Envío gratis');
   return {t:Math.round(t*100)/100, ahorro, falta, promos, envio};
 }
@@ -911,10 +896,6 @@ $('sendBtn').addEventListener('click',()=>{
 
 $('waFoot').href=waLink('Hola! Quisiera más información sobre sus prendas.');
 ['askBtn','waFoot'].forEach(id=>$(id).addEventListener('click',()=>{ if(typeof fbq!=='undefined') fbq('track','Contact'); }));
-if(Date.now() < BF_HASTA){
-  document.querySelectorAll('[data-bf]').forEach(e=>e.hidden=false);
-  $('comboTit').textContent='Black Friday: combos'; $('comboSub').textContent='Envío gratis llevando 2 productos o más (sin contar gorras). El descuento se aplica solo en tu pedido.';
-}
 paintCart(); route();
 </script>
 </body>
