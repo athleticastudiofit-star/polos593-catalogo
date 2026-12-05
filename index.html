@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
 <meta name="color-scheme" content="light dark"/>
 <title>Polos593 Ecuador | Tienda</title>
+<script>/* Navidad 2026 (pedido de Homero, 5 dic): se apaga sola el 26 dic */ if(Date.now()<new Date('2026-12-26T00:00:00-05:00').getTime()) document.documentElement.classList.add('navidad');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet"/>
 <meta name="description" content="Polos, camisas formales, camisas rayadas, vestidos polo y bermudas. Pide por WhatsApp, envíos a todo Ecuador."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -260,6 +262,25 @@ footer{margin-top:56px;background:var(--navy-fixed);color:#FAFAF8;padding:36px 0
 .f-links a,.f-soc a,#waFoot{display:inline-flex;align-items:center;min-height:44px}
 .f-small{opacity:.72;font-size:14px}
 @media (min-width:800px){.f-in{grid-template-columns:1.2fr 1fr 1fr}}
+
+/* ── Navidad 2026 ── */
+.nav-only{display:none}
+html.navidad .nav-only{display:block}
+html.navidad .season{display:none}
+.brand-logo{position:relative;display:inline-flex}
+.brand-hat{display:none;position:absolute;width:31px;left:0;top:-10px;transform:rotate(-10deg);pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+html.navidad .brand-hat{display:block}
+.xmas{margin:18px 0 6px;border-radius:var(--r-box);background:#1F3A2C;color:#F6F1E6;padding:22px 20px 20px;position:relative;overflow:hidden}
+.xmas:before{content:"";position:absolute;inset:8px;border:1px solid rgba(201,169,106,.55);border-radius:10px;pointer-events:none}
+.xmas .k{font-size:11px;letter-spacing:.28em;font-weight:700;color:#C9A96A}
+.xmas h2{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(34px,7vw,52px);line-height:1;margin:8px 0 10px;color:#F6F1E6}
+.xmas ul{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:6px;font-size:15px}
+.xmas li:before{content:"✦ ";color:#C9A96A}
+.xmas li b{color:#F0E4A8}
+.xmas .fechas{font-size:13px;opacity:.85;margin-bottom:14px}
+.xmas a.go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#9E1B2A;color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+.xmas a.go:active{transform:scale(.98)}
+@media (min-width:800px){.xmas{padding:30px 34px 28px}.xmas ul{grid-template-columns:repeat(3,auto);justify-content:start;column-gap:28px}}
 </style>
 <!-- Meta Pixel -->
 <script>
@@ -276,7 +297,7 @@ fbq('track','ViewContent',{content_name:'Catalogo Polos593',content_category:'Fa
 
 <header class="bar">
   <div class="wrap bar-in">
-    <a class="brand" href="#/"><img src="img/t/redes/marcas/polos593/logo-circulo.webp" alt="" width="40" height="40"/><span>Polos593</span></a>
+    <a class="brand" href="#/"><span class="brand-logo"><img src="img/t/redes/marcas/polos593/logo-circulo.webp" alt="" width="40" height="40"/><svg class="brand-hat" viewBox="-12 -46 128 100" aria-hidden="true"><g transform="translate(52 21) rotate(4) scale(0.84) translate(-50 -45)"><path d="M7 42 C 10 16, 26 -6, 52 -14 C 72 -20, 92 -16, 104 -2 C 110 6, 110 16, 106 24 C 100 14, 92 8, 84 8 C 88 18, 92 30, 93 42 Q 50 26 7 42 Z" fill="#B3192B"/><path d="M1 44 Q50 25 99 44 L98 55 Q50 37 2 55 Z" fill="#F6F1E6"/><circle cx="106" cy="28" r="8" fill="#F6F1E6"/></g></svg></span><span>Polos593</span></a>
     <nav class="bar-nav" aria-label="Secciones">
       <a href="#/hombre" data-nav="hombre">Hombre</a>
       <a href="#/mujer" data-nav="mujer">Mujer</a>
@@ -291,6 +312,17 @@ fbq('track','ViewContent',{content_name:'Catalogo Polos593',content_category:'Fa
   <section class="view" id="v-home" aria-label="Inicio">
     <div class="wrap">
       <p class="season"><strong>Temporada fin de año 2026.</strong> Elige tu sección.</p>
+      <section class="xmas nav-only" aria-label="Navidad">
+        <div class="k">NAVIDAD EN POLOS593</div>
+        <h2>Felices fiestas</h2>
+        <ul>
+          <li>Kit amigo secreto: gorra + medias <b>$15</b></li>
+          <li>3 polos <b>$75</b> con envío gratis</li>
+          <li>3 camisas formales <b>$95</b> con envío gratis</li>
+        </ul>
+        <p class="fechas">Para que llegue antes de Navidad: provincia, pide hasta el lunes 21; Quito, hasta el martes 22; retiro en el showroom hasta el jueves 24.</p>
+        <a class="go" href="#/gorras/Medias">Ver regalos para el amigo secreto</a>
+      </section>
       <div class="doors">
         <a class="door" href="#/hombre">
           <img src="img/m/assets/campanas/julio-2026-oxford-invierno/imagenes/art-09-hombre-camel-biblioteca.webp" fetchpriority="high" alt="Hombre con camisa formal camel"/>
@@ -912,6 +944,7 @@ $('sendBtn').addEventListener('click',()=>{
 
 $('waFoot').href=waLink('Hola! Quisiera más información sobre sus prendas.');
 ['askBtn','waFoot'].forEach(id=>$(id).addEventListener('click',()=>{ if(typeof fbq!=='undefined') fbq('track','Contact'); }));
+if(document.documentElement.classList.contains('navidad')){ $('comboTit').textContent='Regalos de Navidad'; }
 paintCart(); route();
 </script>
 </body>
