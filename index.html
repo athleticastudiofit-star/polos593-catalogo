@@ -317,8 +317,8 @@ fbq('track','ViewContent',{content_name:'Catalogo Polos593',content_category:'Fa
         <h2>Felices fiestas</h2>
         <ul>
           <li>Kit amigo secreto: gorra + medias <b>$15</b></li>
-          <li>3 polos <b>$75</b> con envío gratis</li>
-          <li>3 camisas formales <b>$95</b> con envío gratis</li>
+          <li>3 polos <b>$69,99</b></li>
+          <li>3 camisas formales <b>$95</b></li>
         </ul>
         <p class="fechas">Para que llegue antes de Navidad: provincia, pide hasta el lunes 21; Quito, hasta el martes 22; retiro en el showroom hasta el jueves 24.</p>
         <a class="go" href="#/gorras/Medias">Ver regalos para el amigo secreto</a>
@@ -355,13 +355,13 @@ fbq('track','ViewContent',{content_name:'Catalogo Polos593',content_category:'Fa
       </section>
 
       <section class="combos" aria-label="Combos">
-        <div><h2 class="cond" id="comboTit">Lleva 3 y paga menos</h2><p style="margin-top:8px;opacity:.85" id="comboSub">Con 3 camisas formales o 3 polos el envío es gratis. El descuento se aplica solo en tu pedido.</p></div>
+        <div><h2 class="cond" id="comboTit">Lleva 3 y paga menos</h2><p style="margin-top:8px;opacity:.85" id="comboSub">El descuento se aplica solo en tu pedido. Envío $5 a todo Ecuador o retiro gratis en el showroom.</p></div>
         <div class="combo-list">
-          <div class="combo"><div><b>3 camisas formales</b><small>Lisas, mezcla colores y tallas · envío gratis</small></div><span class="p">$95</span></div>
-          <div class="combo"><div><b>3 polos</b><small>Cualquier modelo o marca · envío gratis</small></div><span class="p">$75</span></div>
-          <div class="combo"><div><b>3 gorras</b><small>Mezcla colores, envío aparte</small></div><span class="p">$30</span></div>
-          <div class="combo"><div><b>Kit amigo secreto</b><small>Gorra + medias con osito, envío aparte</small></div><span class="p">$15</span></div>
-          <div class="combo"><div><b>2 pares de medias</b><small>Mezcla colores, envío aparte</small></div><span class="p">$10</span></div>
+          <div class="combo"><div><b>3 camisas formales</b><small>Lisas, mezcla colores y tallas</small></div><span class="p">$95</span></div>
+          <div class="combo"><div><b>3 polos</b><small>Cualquier modelo o marca</small></div><span class="p">$69,99</span></div>
+          <div class="combo"><div><b>3 gorras</b><small>Mezcla colores</small></div><span class="p">$30</span></div>
+          <div class="combo"><div><b>Kit amigo secreto</b><small>Gorra + medias con osito</small></div><span class="p">$15</span></div>
+          <div class="combo"><div><b>3 pares de medias</b><small>Mezcla colores</small></div><span class="p">$15</span></div>
         </div>
       </section>
 
@@ -381,7 +381,7 @@ fbq('track','ViewContent',{content_name:'Catalogo Polos593',content_category:'Fa
             <li>Despachamos tu pedido y te enviamos la guía.</li>
           </ol>
           <div class="where">
-            <div><h3>Envíos a todo el Ecuador</h3><p>Por Servientrega: $5 a todo el país, gratis llevando 3 camisas formales o 3 polos. Llega en 24 horas. Contra entrega: $7, entre 24 y 48 horas según el lugar; no se puede probar antes de pagar. Retiro gratis en el showroom.</p></div>
+            <div><h3>Envíos a todo el Ecuador</h3><p>Por Servientrega: $5 a todo el país. Llega en 24 horas. Contra entrega: $7, entre 24 y 48 horas según el lugar; no se puede probar antes de pagar. Retiro gratis en el showroom.</p></div>
             <div><h3>Cambios</h3><p>Sí hacemos cambios. Los envíos del cambio los paga el cliente. Escríbenos por WhatsApp y te indicamos cómo.</p></div>
           </div>
         </div>
@@ -466,7 +466,7 @@ fbq('track','ViewContent',{content_name:'Catalogo Polos593',content_category:'Fa
         <button type="button" class="chip" data-envio="envio" aria-pressed="true">Envío $5.00</button>
         <button type="button" class="chip" data-envio="retiro" aria-pressed="false">Retiro en showroom</button>
       </div>
-      <div style="font-size:13px;opacity:.75;margin-top:6px">Llevando 3 camisas formales o 3 polos, el envío es gratis. Contra entrega: el envío es de $7 y se coordina por WhatsApp.</div>
+      <div style="font-size:13px;opacity:.75;margin-top:6px">Contra entrega: el envío es de $7 y se coordina por WhatsApp.</div>
     </div>
     <p class="cart-pay"><svg class="ph" aria-hidden="true"><use href="#i-shield-check"/></svg><span>Transferencia, contra entrega o tarjeta (5 % de recargo). Al confirmar tu pedido te enviamos los datos por WhatsApp.</span></p>
     <div class="tot"><span>Total estimado</span><span id="cartTot">$0.00</span></div>
@@ -758,7 +758,7 @@ function renderPDP(p, i){
   $('pdpTallas').hidden=!!p.unica; $('pdpExtra').style.visibility = (p.tallas||TALLAS).some(t=>EXTRA.includes(t)) ? '' : 'hidden';
   $('pdpColores').hidden=!!p.perfume;
   const note=$('pdpNote');
-  if(p.perfume&&p.antes){ note.hidden=false; note.textContent='Es un tester, con el frasco completo. Precio regular tachado.'; } else if(p.id==='gorra'||p.id==='medias'){ note.hidden=false; note.textContent='Kit amigo secreto: gorra + medias por $15. También 3 gorras por $30 y 2 pares de medias por $10. Envío aparte o retiro gratis en el showroom.'; } else if(p.combo){ note.hidden=false; note.textContent = ({camisa:'Lleva 3 camisas formales por $95 con envío gratis. Puedes mezclar colores y tallas.', rayada:'Puedes mezclar colores y tallas en tu pedido.', polo:'Lleva 3 polos por $75 con envío gratis. Puedes mezclar modelos y marcas.'}[p.combo]); } else note.hidden=true;
+  if(p.perfume&&p.antes){ note.hidden=false; note.textContent='Es un tester, con el frasco completo. Precio regular tachado.'; } else if(p.id==='gorra'||p.id==='medias'){ note.hidden=false; note.textContent='Kit amigo secreto: gorra + medias por $15. También 3 gorras por $30 y 3 pares de medias por $15. Envío aparte o retiro gratis en el showroom.'; } else if(p.combo){ note.hidden=false; note.textContent = ({camisa:'Lleva 3 camisas formales por $95. Puedes mezclar colores y tallas.', rayada:'Puedes mezclar colores y tallas en tu pedido.', polo:'Lleva 3 polos por $69,99. Puedes mezclar modelos y marcas.'}[p.combo]); } else note.hidden=true;
   $('pdpSw').innerHTML=p.colores.map((c,n)=>`<button role="radio" aria-checked="${n===cur.i}" aria-pressed="${n===cur.i}" aria-label="${c.color}" title="${c.color}" style="background:${c.hex}" data-i="${n}"></button>`).join('');
   $('pdpSizes').innerHTML=(p.tallas||TALLAS).map(t=>`<button role="radio" aria-checked="false" aria-pressed="false" data-t="${t}">${t}${EXTRA.includes(t)?'<small>+$5</small>':''}</button>`).join('');
   $('pdpDetails').innerHTML=p.detalles.map(d=>`<span>${d}</span>`).join('');
@@ -870,16 +870,17 @@ $('addBtn').addEventListener('click',()=>{
   $('pdpHint').textContent= p.perfume ? `Agregado: perfume ${p.nombre}.` : `Agregado: ${p.nombre} ${c.color}, talla ${talla}.`;
   if(typeof fbq!=='undefined') fbq('track','AddToCart',{content_name:p.nombre+' '+c.color,value:precioCon(p.precio,talla),currency:'USD'});
 });
-// Promos permanentes (1 dic 2026, pedido de Homero; se acabó Black Friday): 3 camisas formales $95 y 3 polos $75,
-// los dos con envío gratis. 3 gorras $30 con envío aparte. Sin combo: envío $5 a todo el país; retiro en showroom gratis.
+// Promos permanentes: 3 camisas formales $95 y 3 polos $69,99 (11 dic 2026: envío aparte, ya no gratis). 3 gorras $30 con envío aparte. Sin combo: envío $5 a todo el país; retiro en showroom gratis.
 const nCombo = k => cart.filter(it=>it.combo===k).length;
-const pagaEnvio = () => cart.length>0 && nCombo('camisa')<3 && nCombo('polo')<3;
+// 11 dic 2026 (Homero): el envío se cobra SIEMPRE, también en 3 camisas y 3 polos; 3 polos vuelve a $69,99.
+const pagaEnvio = () => cart.length>0;
 // Ya NO hay gorra de regalo ni 10 % en perfumes. El recargo de tallas grandes se mantiene.
 let ENVIO='envio';
 try{ ENVIO=sessionStorage.getItem('p593_envio')==='retiro'?'retiro':'envio'; }catch(e){}
-const PRECIO_3_GORRAS=30, PRECIO_3_CAMISAS=95, PRECIO_3_POLOS=75;
-// Navidad (1 dic 2026, aprobado por Homero): kit amigo secreto gorra + medias $15 y 2 pares de medias $10, envío aparte.
-const PRECIO_KIT=15, PRECIO_2_MEDIAS=10;
+const PRECIO_3_GORRAS=30, PRECIO_3_CAMISAS=95, PRECIO_3_POLOS=69.99;
+// Navidad (1 dic 2026, aprobado por Homero): kit amigo secreto gorra + medias $15, envío aparte.
+// 11 dic 2026 (Homero): se quita 2 pares por $10; el mínimo es 3 pares por $15.
+const PRECIO_KIT=15, PRECIO_3_MEDIAS=15;
 function total(){
   const g={camisa:{n:0}, polo:{n:0}, rayada:{n:0}};
   let sin=0, suelto=0, recargo=0, nGor=0, pGor=0, nMed=0; const polos=[];
@@ -887,26 +888,24 @@ function total(){
   const promos=[], falta=[];
   polos.sort((a,b)=>a-b);
   const tc=Math.floor(g.camisa.n/3), tp=Math.floor(g.polo.n/3);
-  const pm=PRECIO_MEDIAS, costoGM=k=>{ const gg=nGor-k, mm=nMed-k; return k*PRECIO_KIT+Math.floor(gg/3)*PRECIO_3_GORRAS+(gg%3)*(pGor||PRECIO_GORRA)+Math.floor(mm/2)*PRECIO_2_MEDIAS+(mm%2)*pm; };
+  const pm=PRECIO_MEDIAS, costoGM=k=>{ const gg=nGor-k, mm=nMed-k; return k*PRECIO_KIT+Math.floor(gg/3)*PRECIO_3_GORRAS+(gg%3)*(pGor||PRECIO_GORRA)+Math.floor(mm/3)*PRECIO_3_MEDIAS+(mm%3)*pm; };
   let kits=0; for(let k=1;k<=Math.min(nGor,nMed);k++) if(costoGM(k)<costoGM(kits)) kits=k;
-  const tg=Math.floor((nGor-kits)/3), rg=(nGor-kits)%3, tm=Math.floor((nMed-kits)/2), rm=(nMed-kits)%2;
+  const tg=Math.floor((nGor-kits)/3), rg=(nGor-kits)%3, tm=Math.floor((nMed-kits)/3), rm=(nMed-kits)%3;
   const rc=g.camisa.n%3, rp=g.polo.n%3;
   const sueltos=polos.slice(0,rp);            // los polos fuera del 3x: los más baratos
   let t=suelto+recargo+tc*PRECIO_3_CAMISAS+tp*PRECIO_3_POLOS+rc*34.99+sueltos.reduce((x,y)=>x+y,0)+g.rayada.n*39.90+costoGM(kits);
   if(tc) promos.push(`3 camisas formales por $95${tc>1?' ×'+tc:''}`);
-  if(tp) promos.push(`3 polos por $75${tp>1?' ×'+tp:''}`);
+  if(tp) promos.push(`3 polos por $69,99${tp>1?' ×'+tp:''}`);
   if(tg) promos.push(`3 gorras por $30${tg>1?' ×'+tg:''}`);
   if(kits) promos.push(`Kit gorra + medias por $15${kits>1?' ×'+kits:''}`);
-  if(tm) promos.push(`2 pares de medias por $10${tm>1?' ×'+tm:''}`);
-  const conEnvio = !tc && !tp && ENVIO!=='retiro';
-  if(rc) falta.push(`Agrega ${3-rc} ${3-rc>1?'camisas formales':'camisa formal'} más: 3 por $95`+(conEnvio?' y envío gratis.':'.'));
-  if(rp) falta.push(`Agrega ${3-rp} ${3-rp>1?'polos':'polo'} más: 3 por $75`+(conEnvio?' y envío gratis.':'.'));
+  if(tm) promos.push(`3 pares de medias por $15${tm>1?' ×'+tm:''}`);
+    if(rc) falta.push(`Agrega ${3-rc} ${3-rc>1?'camisas formales':'camisa formal'} más: 3 por $95.`);
+  if(rp) falta.push(`Agrega ${3-rp} ${3-rp>1?'polos':'polo'} más: 3 por $69,99.`);
   if(rg && !rm && !kits) falta.push(rg===1 ? 'Agrega unas medias: kit gorra + medias por $15.' : `Agrega ${3-rg} gorra más: 3 por $30.`);
-  if(rm && !rg) falta.push(nGor ? 'Agrega 1 par de medias más: 2 por $10.' : 'Agrega otro par: 2 por $10, o una gorra: kit gorra + medias por $15.');
+  if(rm && !rg) falta.push(nGor ? `Agrega ${3-rm} ${3-rm>1?'pares':'par'} de medias más: 3 por $15.` : (rm===1 ? 'Agrega una gorra: kit gorra + medias por $15, o 2 pares más: 3 por $15.' : 'Agrega 1 par más: 3 pares por $15.'));
   const ahorro=Math.max(0,Math.round((sin-t)*100)/100);
   let envio=0;
   if(pagaEnvio()){ envio = ENVIO==='retiro'?0:5; t+=envio; }
-  else if(cart.length) promos.push('Envío gratis');
   return {t:Math.round(t*100)/100, ahorro, falta, promos, envio};
 }
 function paintCart(){
