@@ -316,7 +316,7 @@ fbq('track','ViewContent',{content_name:'Catalogo Polos593',content_category:'Fa
         <div class="k">NAVIDAD EN POLOS593</div>
         <h2>Felices fiestas</h2>
         <ul>
-          <li>Kit amigo secreto: gorra + medias <b>$15</b></li>
+          <li>Kit amigo secreto: gorra + medias <b>$20</b></li>
           <li>3 polos <b>$69,99</b></li>
           <li>3 camisas formales <b>$95</b></li>
         </ul>
@@ -334,7 +334,7 @@ fbq('track','ViewContent',{content_name:'Catalogo Polos593',content_category:'Fa
         </a>
         <a class="door wide" href="#/gorras">
           <picture><source media="(min-width:800px)" srcset="img/m/assets/gorras/v2/gorra-verde-1.webp"/><img src="img/m/assets/gorras/v2/portada-gorras-v2.webp" alt="Gorras crema, verde y azul" loading="lazy"/></picture>
-          <span class="door-txt"><span class="door-word cond">Gorras y medias</span><span class="door-sub">Gorras a $12 y medias a $6, talla única</span><span class="door-go">Ver gorras y medias</span></span>
+          <span class="door-txt"><span class="door-word cond">Gorras y medias</span><span class="door-sub">Gorras a $15 y medias a $8, talla única</span><span class="door-go">Ver gorras y medias</span></span>
         </a>
         <a class="door wide door-perf" href="#/perfumes">
           <img src="img/m/assets/perfumes/perfume-sauvage-1.webp" alt="Perfume en el showroom" loading="lazy"/>
@@ -359,9 +359,9 @@ fbq('track','ViewContent',{content_name:'Catalogo Polos593',content_category:'Fa
         <div class="combo-list">
           <div class="combo"><div><b>3 camisas formales</b><small>Lisas, mezcla colores y tallas</small></div><span class="p">$95</span></div>
           <div class="combo"><div><b>3 polos</b><small>Cualquier modelo o marca</small></div><span class="p">$69,99</span></div>
-          <div class="combo"><div><b>3 gorras</b><small>Mezcla colores</small></div><span class="p">$30</span></div>
-          <div class="combo"><div><b>Kit amigo secreto</b><small>Gorra + medias con osito</small></div><span class="p">$15</span></div>
-          <div class="combo"><div><b>3 pares de medias</b><small>Mezcla colores</small></div><span class="p">$15</span></div>
+          <div class="combo"><div><b>3 gorras</b><small>Mezcla colores</small></div><span class="p">$39</span></div>
+          <div class="combo"><div><b>Kit amigo secreto</b><small>Gorra + medias con osito</small></div><span class="p">$20</span></div>
+          <div class="combo"><div><b>3 pares de medias</b><small>Mezcla colores</small></div><span class="p">$20</span></div>
         </div>
       </section>
 
@@ -570,7 +570,7 @@ const SEG = { hombre:{nombre:'Hombre', cats:['Polos','Camisas','Playa']}, mujer:
 const TALLAS = ['S','M','L','XL','XXL','XXXL'], EXTRA = ['XXL','XXXL'];
 
 /* Gorras: fotos propias del showroom (fondo quitado, color sin tocar). null = 'Precio por confirmar' */
-const PRECIO_GORRA = 12;
+const PRECIO_GORRA = 15; // 14 dic 2026 (Homero): de $12 a $15
 P.push({ id:'gorra', seg:'gorras', cat:'Gorras', nombre:'Gorra', precio:PRECIO_GORRA, unica:true, porColor:true,
   detalles:['Talla única','Correa ajustable con hebilla','Bordado decorativo'],
   // v2 (9 nov 2026): recortadas por Homero, frente / lateral / espalda. Las de osito son las del 28 oct.
@@ -582,7 +582,7 @@ P.push({ id:'gorra', seg:'gorras', cat:'Gorras', nombre:'Gorra', precio:PRECIO_G
     ['Azul logo rojo','#1F2A4A','azul-logo-rojo',2,'v2/'],['Negro','#1A1A1C','negro',2,'v2/'],['Verde prelavada','#3F4537','verde-prelavada',2,'v2/'],['Café logo beige','#5A3E2B','cafe-logo-beige',2,'v2/'],['Verde oscuro logo rojo','#1F4D2E','verde-oscuro-logo-rojo',2,'v2/']]
     .map(([c,h,s,n,d])=>({color:c,hex:h,pos:'center',img:`assets/gorras/${d}gorra-${s}-1.jpg`,fotos:Array.from({length:n},(_,k)=>`assets/gorras/${d}gorra-${s}-${k+1}.jpg`)})) });
 /* Medias (1 dic 2026, pedido de Homero): $6 la unidad, talla única. Fotos reales recortadas en assets/medias/ (originales en assets/medias/originales/). */
-const PRECIO_MEDIAS = 6;
+const PRECIO_MEDIAS = 8; // 14 dic 2026 (Homero): de $6 a $8
 P.push({ id:'medias', seg:'gorras', cat:'Medias', nombre:'Medias con osito', precio:PRECIO_MEDIAS, unica:true, porColor:true, nuevo:true,
   detalles:['Talla única','Caña alta, algodón tejido','Diseño de osito tejido','Ideal para regalo y amigo secreto'],
   colores:[['Gris','#9A9C9E','gris'],['Negro','#1E1E20','negro'],['Azul marino','#1F2740','azul'],['Vino','#7A1F2B','vino']]
@@ -758,7 +758,7 @@ function renderPDP(p, i){
   $('pdpTallas').hidden=!!p.unica; $('pdpExtra').style.visibility = (p.tallas||TALLAS).some(t=>EXTRA.includes(t)) ? '' : 'hidden';
   $('pdpColores').hidden=!!p.perfume;
   const note=$('pdpNote');
-  if(p.perfume&&p.antes){ note.hidden=false; note.textContent='Es un tester, con el frasco completo. Precio regular tachado.'; } else if(p.id==='gorra'||p.id==='medias'){ note.hidden=false; note.textContent='Kit amigo secreto: gorra + medias por $15. También 3 gorras por $30 y 3 pares de medias por $15. Envío aparte o retiro gratis en el showroom.'; } else if(p.combo){ note.hidden=false; note.textContent = ({camisa:'Lleva 3 camisas formales por $95. Puedes mezclar colores y tallas.', rayada:'Puedes mezclar colores y tallas en tu pedido.', polo:'Lleva 3 polos por $69,99. Puedes mezclar modelos y marcas.'}[p.combo]); } else note.hidden=true;
+  if(p.perfume&&p.antes){ note.hidden=false; note.textContent='Es un tester, con el frasco completo. Precio regular tachado.'; } else if(p.id==='gorra'||p.id==='medias'){ note.hidden=false; note.textContent='Kit amigo secreto: gorra + medias por $20. También 3 gorras por $39 y 3 pares de medias por $20. Envío aparte o retiro gratis en el showroom.'; } else if(p.combo){ note.hidden=false; note.textContent = ({camisa:'Lleva 3 camisas formales por $95. Puedes mezclar colores y tallas.', rayada:'Puedes mezclar colores y tallas en tu pedido.', polo:'Lleva 3 polos por $69,99. Puedes mezclar modelos y marcas.'}[p.combo]); } else note.hidden=true;
   $('pdpSw').innerHTML=p.colores.map((c,n)=>`<button role="radio" aria-checked="${n===cur.i}" aria-pressed="${n===cur.i}" aria-label="${c.color}" title="${c.color}" style="background:${c.hex}" data-i="${n}"></button>`).join('');
   $('pdpSizes').innerHTML=(p.tallas||TALLAS).map(t=>`<button role="radio" aria-checked="false" aria-pressed="false" data-t="${t}">${t}${EXTRA.includes(t)?'<small>+$5</small>':''}</button>`).join('');
   $('pdpDetails').innerHTML=p.detalles.map(d=>`<span>${d}</span>`).join('');
@@ -870,17 +870,18 @@ $('addBtn').addEventListener('click',()=>{
   $('pdpHint').textContent= p.perfume ? `Agregado: perfume ${p.nombre}.` : `Agregado: ${p.nombre} ${c.color}, talla ${talla}.`;
   if(typeof fbq!=='undefined') fbq('track','AddToCart',{content_name:p.nombre+' '+c.color,value:precioCon(p.precio,talla),currency:'USD'});
 });
-// Promos permanentes: 3 camisas formales $95 y 3 polos $69,99 (11 dic 2026: envío aparte, ya no gratis). 3 gorras $30 con envío aparte. Sin combo: envío $5 a todo el país; retiro en showroom gratis.
+// Promos permanentes: 3 camisas formales $95 y 3 polos $69,99 (11 dic 2026: envío aparte, ya no gratis). 3 gorras $39 con envío aparte (14 dic 2026; antes $30). Sin combo: envío $5 a todo el país; retiro en showroom gratis.
 const nCombo = k => cart.filter(it=>it.combo===k).length;
 // 11 dic 2026 (Homero): el envío se cobra SIEMPRE, también en 3 camisas y 3 polos; 3 polos vuelve a $69,99.
 const pagaEnvio = () => cart.length>0;
 // Ya NO hay gorra de regalo ni 10 % en perfumes. El recargo de tallas grandes se mantiene.
 let ENVIO='envio';
 try{ ENVIO=sessionStorage.getItem('p593_envio')==='retiro'?'retiro':'envio'; }catch(e){}
-const PRECIO_3_GORRAS=30, PRECIO_3_CAMISAS=95, PRECIO_3_POLOS=69.99;
+const PRECIO_3_GORRAS=39, PRECIO_3_CAMISAS=95, PRECIO_3_POLOS=69.99;
 // Navidad (1 dic 2026, aprobado por Homero): kit amigo secreto gorra + medias $15, envío aparte.
 // 11 dic 2026 (Homero): se quita 2 pares por $10; el mínimo es 3 pares por $15.
-const PRECIO_KIT=15, PRECIO_3_MEDIAS=15;
+// 14 dic 2026 (Homero): gorra $15, medias $8, kit $20, 3 pares $20, 3 gorras $39.
+const PRECIO_KIT=20, PRECIO_3_MEDIAS=20;
 function total(){
   const g={camisa:{n:0}, polo:{n:0}, rayada:{n:0}};
   let sin=0, suelto=0, recargo=0, nGor=0, pGor=0, nMed=0; const polos=[];
@@ -896,13 +897,13 @@ function total(){
   let t=suelto+recargo+tc*PRECIO_3_CAMISAS+tp*PRECIO_3_POLOS+rc*34.99+sueltos.reduce((x,y)=>x+y,0)+g.rayada.n*39.90+costoGM(kits);
   if(tc) promos.push(`3 camisas formales por $95${tc>1?' ×'+tc:''}`);
   if(tp) promos.push(`3 polos por $69,99${tp>1?' ×'+tp:''}`);
-  if(tg) promos.push(`3 gorras por $30${tg>1?' ×'+tg:''}`);
-  if(kits) promos.push(`Kit gorra + medias por $15${kits>1?' ×'+kits:''}`);
-  if(tm) promos.push(`3 pares de medias por $15${tm>1?' ×'+tm:''}`);
+  if(tg) promos.push(`3 gorras por $39${tg>1?' ×'+tg:''}`);
+  if(kits) promos.push(`Kit gorra + medias por $20${kits>1?' ×'+kits:''}`);
+  if(tm) promos.push(`3 pares de medias por $20${tm>1?' ×'+tm:''}`);
     if(rc) falta.push(`Agrega ${3-rc} ${3-rc>1?'camisas formales':'camisa formal'} más: 3 por $95.`);
   if(rp) falta.push(`Agrega ${3-rp} ${3-rp>1?'polos':'polo'} más: 3 por $69,99.`);
-  if(rg && !rm && !kits) falta.push(rg===1 ? 'Agrega unas medias: kit gorra + medias por $15.' : `Agrega ${3-rg} gorra más: 3 por $30.`);
-  if(rm && !rg) falta.push(nGor ? `Agrega ${3-rm} ${3-rm>1?'pares':'par'} de medias más: 3 por $15.` : (rm===1 ? 'Agrega una gorra: kit gorra + medias por $15, o 2 pares más: 3 por $15.' : 'Agrega 1 par más: 3 pares por $15.'));
+  if(rg && !rm && !kits) falta.push(rg===1 ? 'Agrega unas medias: kit gorra + medias por $20.' : `Agrega ${3-rg} gorra más: 3 por $39.`);
+  if(rm && !rg) falta.push(nGor ? `Agrega ${3-rm} ${3-rm>1?'pares':'par'} de medias más: 3 por $20.` : (rm===1 ? 'Agrega una gorra: kit gorra + medias por $20, o 2 pares más: 3 por $20.' : 'Agrega 1 par más: 3 pares por $20.'));
   const ahorro=Math.max(0,Math.round((sin-t)*100)/100);
   let envio=0;
   if(pagaEnvio()){ envio = ENVIO==='retiro'?0:5; t+=envio; }
