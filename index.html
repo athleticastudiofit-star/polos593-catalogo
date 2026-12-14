@@ -333,7 +333,7 @@ fbq('track','ViewContent',{content_name:'Catalogo Polos593',content_category:'Fa
           <span class="door-txt"><span class="door-word cond">Mujer</span><span class="door-sub">Camisas y vestidos polo</span><span class="door-go">Ver mujer</span></span>
         </a>
         <a class="door wide" href="#/gorras">
-          <picture><source media="(min-width:800px)" srcset="img/m/assets/gorras/v2/gorra-verde-1.webp"/><img src="img/m/assets/gorras/v2/portada-gorras-v2.webp" alt="Gorras crema, verde y azul" loading="lazy"/></picture>
+          <picture><source media="(min-width:800px)" srcset="img/m/assets/gorras/v3/gorra-verde-1.webp"/><img src="img/m/assets/gorras/v2/portada-gorras-v2.webp" alt="Gorras crema, verde y azul" loading="lazy"/></picture>
           <span class="door-txt"><span class="door-word cond">Gorras y medias</span><span class="door-sub">Gorras a $15 y medias a $8, talla única</span><span class="door-go">Ver gorras y medias</span></span>
         </a>
         <a class="door wide door-perf" href="#/perfumes">
@@ -573,13 +573,13 @@ const TALLAS = ['S','M','L','XL','XXL','XXXL'], EXTRA = ['XXL','XXXL'];
 const PRECIO_GORRA = 15; // 14 dic 2026 (Homero): de $12 a $15
 P.push({ id:'gorra', seg:'gorras', cat:'Gorras', nombre:'Gorra', precio:PRECIO_GORRA, unica:true, porColor:true,
   detalles:['Talla única','Correa ajustable con hebilla','Bordado decorativo'],
-  // v2 (9 nov 2026): recortadas por Homero, frente / lateral / espalda. Las de osito son las del 28 oct.
-  colores:[['Verde','#2F6E4E','verde',3,'v2/'],['Azul','#5A6684','azul',3,'v2/'],['Crema','#EFE6CC','crema',3,'v2/'],['Blanco','#F2F1EC','blanco',3,'v2/'],
-    ['Lila','#B4ADD8','lila',3,'v2/'],['Rosado','#E1839E','rosado',3,'v2/'],['Celeste','#A9BCCF','celeste',3,'v2/'],['Verde salvia','#85938C','salvia',3,'v2/'],
-    ['Gris','#6F706F','gris',3,'v2/'],
-    ['Vino','#872330','vino',3,''],['Café osito','#42322E','cafe',4,''],['Celeste osito','#989D9D','celeste',3,''],['Gris osito','#4F5050','gris',3,''],
-    ['Beige','#90856B','beige',3,''],['Rojo','#C8102E','rojo',2,'v2/'],['Azul osito','#41485A','azul',3,''],
-    ['Azul logo rojo','#1F2A4A','azul-logo-rojo',2,'v2/'],['Negro','#1A1A1C','negro',2,'v2/'],['Verde prelavada','#3F4537','verde-prelavada',2,'v2/'],['Café logo beige','#5A3E2B','cafe-logo-beige',2,'v2/'],['Verde oscuro logo rojo','#1F4D2E','verde-oscuro-logo-rojo',2,'v2/']]
+  // v3 (14 dic 2026): fotos nuevas de Homero por WhatsApp, recortadas sobre el fondo de la tienda (assets/gorras/v3, originales en v3/originales).
+  // Solo colores con stock en el POS al 14 dic. Sin foto todavía: Blanco oso (2) y Azul prelavada oso (1).
+  colores:[['Blanco','#F2F1EC','blanco',1,'v3/'],['Crema','#EFE6CC','crema',1,'v3/'],['Beige','#90856B','beige',3,''],['Vino','#872330','vino',3,''],
+    ['Rosado','#E1839E','rosado',1,'v3/'],['Rosa prelavada','#E58FA8','rosa-prelavada',1,'v3/'],['Verde','#1F5A3A','verde',2,'v3/'],['Verde prelavada','#8FA595','verde-prelavada',2,'v3/'],
+    ['Azul logo rojo','#1F2A4A','azul-logo-rojo',1,'v3/'],['Azul prelavada','#4A5F86','azul-prelavada',1,'v3/'],['Café logo beige','#5A3E2B','cafe-logo-beige',2,'v2/'],
+    ['Beige oso','#CFC6B0','beige-oso',1,'v3/'],['Café oso','#42322E','cafe',4,''],['Café prelavada oso','#5B4B42','cafe-prelavada-oso',1,'v3/'],
+    ['Negra prelavada oso','#2E3238','negra-prelavada-oso',1,'v3/'],['Verde prelavada oso','#4E5F57','verde-prelavada-oso',1,'v3/'],['Azul marino oso','#252C55','azul-oso',1,'v3/']]
     .map(([c,h,s,n,d])=>({color:c,hex:h,pos:'center',img:`assets/gorras/${d}gorra-${s}-1.jpg`,fotos:Array.from({length:n},(_,k)=>`assets/gorras/${d}gorra-${s}-${k+1}.jpg`)})) });
 /* Medias (1 dic 2026, pedido de Homero): $6 la unidad, talla única. Fotos reales recortadas en assets/medias/ (originales en assets/medias/originales/). */
 const PRECIO_MEDIAS = 8; // 14 dic 2026 (Homero): de $6 a $8
