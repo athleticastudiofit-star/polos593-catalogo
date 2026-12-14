@@ -334,7 +334,7 @@ fbq('track','ViewContent',{content_name:'Catalogo Polos593',content_category:'Fa
         </a>
         <a class="door wide" href="#/gorras">
           <picture><source media="(min-width:800px)" srcset="img/m/assets/gorras/v3/gorra-verde-1.webp"/><img src="img/m/assets/gorras/v2/portada-gorras-v2.webp" alt="Gorras crema, verde y azul" loading="lazy"/></picture>
-          <span class="door-txt"><span class="door-word cond">Gorras y medias</span><span class="door-sub">Gorras a $15 y medias a $8, talla única</span><span class="door-go">Ver gorras y medias</span></span>
+          <span class="door-txt"><span class="door-word cond">Gorras y medias</span><span class="door-sub">Gorras desde $12 y medias desde $6, talla única</span><span class="door-go">Ver gorras y medias</span></span>
         </a>
         <a class="door wide door-perf" href="#/perfumes">
           <img src="img/m/assets/perfumes/perfume-sauvage-1.webp" alt="Perfume en el showroom" loading="lazy"/>
@@ -576,17 +576,17 @@ P.push({ id:'gorra', seg:'gorras', cat:'Gorras', nombre:'Gorra', precio:PRECIO_G
   // v3 (14 dic 2026): fotos nuevas de Homero por WhatsApp, recortadas sobre el fondo de la tienda (assets/gorras/v3, originales en v3/originales).
   // Solo colores con stock en el POS al 14 dic. Sin foto todavía: Blanco oso (2) y Azul prelavada oso (1).
   colores:[['Blanco','#F2F1EC','blanco',1,'v3/'],['Crema','#EFE6CC','crema',1,'v3/'],['Beige','#90856B','beige',3,''],['Vino','#872330','vino',3,''],
-    ['Rosado','#E1839E','rosado',1,'v3/'],['Rosa prelavada','#E58FA8','rosa-prelavada',1,'v3/'],['Verde','#1F5A3A','verde',2,'v3/'],['Verde prelavada','#8FA595','verde-prelavada',2,'v3/'],
-    ['Azul logo rojo','#1F2A4A','azul-logo-rojo',1,'v3/'],['Azul prelavada','#4A5F86','azul-prelavada',1,'v3/'],['Café logo beige','#5A3E2B','cafe-logo-beige',2,'v2/'],
+    ['Rosado','#E1839E','rosado',1,'v3/',12],['Rosa prelavada','#E58FA8','rosa-prelavada',1,'v3/'],['Verde','#1F5A3A','verde',2,'v3/'],['Verde prelavada','#8FA595','verde-prelavada',2,'v3/'],
+    ['Azul logo rojo','#1F2A4A','azul-logo-rojo',1,'v3/',12],['Azul prelavada','#4A5F86','azul-prelavada',1,'v3/'],['Café logo beige','#5A3E2B','cafe-logo-beige',2,'v2/'],
     ['Beige oso','#CFC6B0','beige-oso',1,'v3/'],['Café oso','#42322E','cafe',4,''],['Café prelavada oso','#5B4B42','cafe-prelavada-oso',1,'v3/'],
     ['Negra prelavada oso','#2E3238','negra-prelavada-oso',1,'v3/'],['Verde prelavada oso','#4E5F57','verde-prelavada-oso',1,'v3/'],['Azul marino oso','#252C55','azul-oso',1,'v3/']]
-    .map(([c,h,s,n,d])=>({color:c,hex:h,pos:'center',img:`assets/gorras/${d}gorra-${s}-1.jpg`,fotos:Array.from({length:n},(_,k)=>`assets/gorras/${d}gorra-${s}-${k+1}.jpg`)})) });
+    .map(([c,h,s,n,d,pr])=>({color:c,hex:h,pos:'center',precio:pr,img:`assets/gorras/${d}gorra-${s}-1.jpg`,fotos:Array.from({length:n},(_,k)=>`assets/gorras/${d}gorra-${s}-${k+1}.jpg`)})) });
 /* Medias (1 dic 2026, pedido de Homero): $6 la unidad, talla única. Fotos reales recortadas en assets/medias/ (originales en assets/medias/originales/). */
 const PRECIO_MEDIAS = 8; // 14 dic 2026 (Homero): de $6 a $8
 P.push({ id:'medias', seg:'gorras', cat:'Medias', nombre:'Medias con osito', precio:PRECIO_MEDIAS, unica:true, porColor:true, nuevo:true,
   detalles:['Talla única','Caña alta, algodón tejido','Diseño de osito tejido','Ideal para regalo y amigo secreto'],
-  colores:[['Gris','#9A9C9E','gris'],['Negro','#1E1E20','negro'],['Azul marino','#1F2740','azul'],['Vino','#7A1F2B','vino']]
-    .map(([c,h,s])=>({color:c,hex:h,pos:'center',img:`assets/medias/media-${s}-1.jpg`,fotos:[`assets/medias/media-${s}-1.jpg`]})) });
+  colores:[['Gris','#9A9C9E','gris'],['Negro','#1E1E20','negro'],['Azul marino','#1F2740','azul'],['Vino','#7A1F2B','vino',6]]
+    .map(([c,h,s,pr])=>({color:c,hex:h,pos:'center',precio:pr,img:`assets/medias/media-${s}-1.jpg`,fotos:[`assets/medias/media-${s}-1.jpg`]})) });
 /* Perfumes (12 nov 2026): fotos reales del showroom. Precio por perfume según el original (regla en datos/perfumes.py; regenerar con datos/generar_perfumes.py) */
 const PERF_CAT = {H:'Para él', M:'Para ella', U:'Unisex'};
 const BF_HASTA = new Date('2026-12-01T00:00:00-05:00').getTime();   // desde el 1 dic ya no se muestra el precio regular tachado
@@ -707,14 +707,16 @@ function renderHome(){
   $('railNuevo').innerHTML = P.filter(p=>p.perfume&&p.top).map(p=>`<a href="#/p/${p.id}"><img src="${A(p.colores[0].img)}" alt="Perfume ${p.nombre}" loading="lazy"/><small>${p.nombre}</small></a>`).join('');
 }
 
-const precioHTML = p => p.precio==null ? '<b class="pend">Precio por confirmar</b>' : `<b>${money(p.precio)}</b>${p.antes?`<s>${money(p.antes)}</s>`:''}${p.perfume&&p.antes?`<small class="off">-${Math.round((1-p.precio/p.antes)*100)} %</small>`:''}`;
+// 14 dic 2026: un color puede tener su propio precio (gorras/medias que se venden poco se quedan en el precio anterior).
+const precioDe=(p,i)=>{ const c=p.colores&&p.colores[i]; return c&&c.precio!=null?c.precio:p.precio; };
+const precioHTML = (p,i) => p.precio==null ? '<b class="pend">Precio por confirmar</b>' : `<b>${money(i==null?p.precio:precioDe(p,i))}</b>${p.antes?`<s>${money(p.antes)}</s>`:''}${p.perfume&&p.antes?`<small class="off">-${Math.round((1-p.precio/p.antes)*100)} %</small>`:''}`;
 function cardColor(p,i){
   const c=p.colores[i];
   return `<a class="pcard" href="#/p/${p.id}/${i}">
     <div class="pcard-img"><img src="${A(c.img)}" alt="${p.nombre} ${c.color}" loading="lazy" style="object-position:center"/></div>
     <div class="pcard-b"><div class="pcard-n">${p.nombre} ${c.color.toLowerCase()}</div>
       <div class="pcard-c"><i style="background:${c.hex}"></i><small>${c.fotos.length} ${c.fotos.length===1?'foto':'fotos'}</small></div>
-      <div class="price">${precioHTML(p)}</div></div></a>`;
+      <div class="price">${precioHTML(p,i)}</div></div></a>`;
 }
 function cardPerfume(p){
   const c=p.colores[0];
@@ -754,7 +756,7 @@ function renderPDP(p, i){
   document.title=p.nombre+' | Polos593';
   const back=$('pdpBack'); const una=SEG[p.seg].cats.length===1; back.href=una?`#/${p.seg}`:`#/${p.seg}/${p.cat}`; back.innerHTML=`<svg class="ph" aria-hidden="true"><use href="#i-arrow-left"/></svg>${SEG[p.seg].nombre}${una?'':', '+p.cat.toLowerCase()}`;
   $('pdpName').textContent=p.nombre;
-  $('pdpPrice').innerHTML=precioHTML(p);
+  $('pdpPrice').innerHTML=precioHTML(p,cur.i);
   $('pdpTallas').hidden=!!p.unica; $('pdpExtra').style.visibility = (p.tallas||TALLAS).some(t=>EXTRA.includes(t)) ? '' : 'hidden';
   $('pdpColores').hidden=!!p.perfume;
   const note=$('pdpNote');
@@ -767,13 +769,14 @@ function renderPDP(p, i){
 function paintPDP(){
   const {p,i}=cur, c=p.colores[i], fs=fotos();
   if(cur.foto>=fs.length) cur.foto=0;
+  $('pdpPrice').innerHTML=precioHTML(p,i);
   const img=$('pdpImg'); img.src=A(fs[cur.foto]); img.alt=`${p.nombre} ${c.color}`;
   img.style.objectPosition = cur.foto===0 ? (c.pos||'center 22%') : 'center';
   $('thumbs').innerHTML = fs.length>1 ? fs.map((f,n)=>`<button aria-pressed="${n===cur.foto}" aria-label="${esReal(f)?'Foto real':c.fotos?'Foto '+(n+1):n===0?'Foto puesta':'Foto de la prenda'}" data-f="${n}"><img src="${T(f)}" alt="" loading="lazy"/>${esReal(f)?'<span class="real">Foto real</span>':''}</button>`).join('') : '';
   $('pdpColor').textContent=c.color;
   document.querySelectorAll('#pdpSw button').forEach(b=>{ const on=+b.dataset.i===i; b.setAttribute('aria-pressed',on); b.setAttribute('aria-checked',on); });
   $('addBtn').disabled=!cur.talla || p.precio==null;
-  $('pdpHint').textContent = p.perfume ? `Perfume tester ${p.nombre}, ${p.marca}: ${money(p.precio)}` : p.precio==null ? 'Pregúntanos el precio por WhatsApp.' : cur.talla ? `${c.color}${p.unica?'':', talla '+cur.talla}: ${money(precioCon(p.precio,cur.talla))}` : 'Elige una talla para agregar.';
+  $('pdpHint').textContent = p.perfume ? `Perfume tester ${p.nombre}, ${p.marca}: ${money(p.precio)}` : p.precio==null ? 'Pregúntanos el precio por WhatsApp.' : cur.talla ? `${c.color}${p.unica?'':', talla '+cur.talla}: ${money(precioCon(precioDe(p,cur.i),cur.talla))}` : 'Elige una talla para agregar.';
   $('askBtn').href = waLink(p.perfume ? `Hola! Me interesa el perfume tester ${p.nombre} (${p.marca}). ¿Está disponible?` : `Hola! Me interesa ${p.nombre} en color ${c.color}${cur.talla&&!p.unica?', talla '+cur.talla:''}. ¿Está disponible?`);
   history.replaceState(null,'',`#/p/${p.id}/${i}`);
 }
@@ -865,10 +868,10 @@ try{ cart=JSON.parse(sessionStorage.getItem('p593_cart')||'[]'); }catch(e){}
 const save=()=>{ try{ sessionStorage.setItem('p593_cart',JSON.stringify(cart)); }catch(e){} };
 $('addBtn').addEventListener('click',()=>{
   const {p,i,talla}=cur, c=p.colores[i];
-  cart.push({key:Date.now(), id:p.id, perfume:!!p.perfume, nombre:p.perfume?'Perfume tester '+p.nombre:p.nombre+(p.seg==='mujer'?' mujer':p.seg==='hombre'?' hombre':''), color:c.color, talla, precio:precioCon(p.precio,talla), base:p.precio, combo:p.combo||null, img:c.img});
+  cart.push({key:Date.now(), id:p.id, perfume:!!p.perfume, nombre:p.perfume?'Perfume tester '+p.nombre:p.nombre+(p.seg==='mujer'?' mujer':p.seg==='hombre'?' hombre':''), color:c.color, talla, precio:precioCon(precioDe(p,i),talla), base:precioDe(p,i), combo:p.combo||null, img:c.img});
   save(); paintCart();
   $('pdpHint').textContent= p.perfume ? `Agregado: perfume ${p.nombre}.` : `Agregado: ${p.nombre} ${c.color}, talla ${talla}.`;
-  if(typeof fbq!=='undefined') fbq('track','AddToCart',{content_name:p.nombre+' '+c.color,value:precioCon(p.precio,talla),currency:'USD'});
+  if(typeof fbq!=='undefined') fbq('track','AddToCart',{content_name:p.nombre+' '+c.color,value:precioCon(precioDe(p,i),talla),currency:'USD'});
 });
 // Promos permanentes: 3 camisas formales $95 y 3 polos $69,99 (11 dic 2026: envío aparte, ya no gratis). 3 gorras $39 con envío aparte (14 dic 2026; antes $30). Sin combo: envío $5 a todo el país; retiro en showroom gratis.
 const nCombo = k => cart.filter(it=>it.combo===k).length;
@@ -884,17 +887,26 @@ const PRECIO_3_GORRAS=39, PRECIO_3_CAMISAS=95, PRECIO_3_POLOS=69.99;
 const PRECIO_KIT=20, PRECIO_3_MEDIAS=20;
 function total(){
   const g={camisa:{n:0}, polo:{n:0}, rayada:{n:0}};
-  let sin=0, suelto=0, recargo=0, nGor=0, pGor=0, nMed=0; const polos=[];
-  cart.forEach(it=>{ sin+=it.precio; if(it.combo && g[it.combo]){ g[it.combo].n++; if(it.combo==='polo') polos.push(it.base); recargo+=it.precio-it.base; } else if(it.id==='gorra'){ nGor++; pGor=it.base||it.precio; } else if(it.id==='medias'){ nMed++; } else suelto+=it.precio; });
+  let sin=0, suelto=0, recargo=0; const polos=[], gp=[], mp=[];
+  cart.forEach(it=>{ sin+=it.precio; if(it.combo && g[it.combo]){ g[it.combo].n++; if(it.combo==='polo') polos.push(it.base); recargo+=it.precio-it.base; } else if(it.id==='gorra'){ gp.push(it.base||it.precio); } else if(it.id==='medias'){ mp.push(it.base||it.precio); } else suelto+=it.precio; });
   const promos=[], falta=[];
   polos.sort((a,b)=>a-b);
   const tc=Math.floor(g.camisa.n/3), tp=Math.floor(g.polo.n/3);
-  const pm=PRECIO_MEDIAS, costoGM=k=>{ const gg=nGor-k, mm=nMed-k; return k*PRECIO_KIT+Math.floor(gg/3)*PRECIO_3_GORRAS+(gg%3)*(pGor||PRECIO_GORRA)+Math.floor(mm/3)*PRECIO_3_MEDIAS+(mm%3)*pm; };
-  let kits=0; for(let k=1;k<=Math.min(nGor,nMed);k++) if(costoGM(k)<costoGM(kits)) kits=k;
-  const tg=Math.floor((nGor-kits)/3), rg=(nGor-kits)%3, tm=Math.floor((nMed-kits)/3), rm=(nMed-kits)%3;
+  // Gorras y medias con precio por color (14 dic 2026): combos y kits toman las más caras; sueltas quedan las más baratas.
+  // Un combo solo se aplica si sale más barato que sumar las prendas.
+  gp.sort((a,b)=>b-a); mp.sort((a,b)=>b-a);
+  const nGor=gp.length, nMed=mp.length, sum=a=>a.reduce((x,y)=>x+y,0);
+  const planGM=k=>{ let c=0,nk=0,ng=0,nm=0;
+    for(let j=0;j<k;j++){ const x=gp[j]+mp[j]; if(PRECIO_KIT<x){c+=PRECIO_KIT;nk++;} else c+=x; }
+    const g=gp.slice(k), m=mp.slice(k), g3=Math.floor(g.length/3), m3=Math.floor(m.length/3);
+    for(let j=0;j<g3;j++){ const x=g[3*j]+g[3*j+1]+g[3*j+2]; if(PRECIO_3_GORRAS<x){c+=PRECIO_3_GORRAS;ng++;} else c+=x; }
+    for(let j=0;j<m3;j++){ const x=m[3*j]+m[3*j+1]+m[3*j+2]; if(PRECIO_3_MEDIAS<x){c+=PRECIO_3_MEDIAS;nm++;} else c+=x; }
+    return {c:c+sum(g.slice(g3*3))+sum(m.slice(m3*3)), nk, ng, nm}; };
+  let k0=0, best=planGM(0); for(let k=1;k<=Math.min(nGor,nMed);k++){ const pl=planGM(k); if(pl.c<best.c-0.001){best=pl;k0=k;} }
+  const kits=best.nk, tg=best.ng, tm=best.nm, rg=(nGor-k0)%3, rm=(nMed-k0)%3;
   const rc=g.camisa.n%3, rp=g.polo.n%3;
   const sueltos=polos.slice(0,rp);            // los polos fuera del 3x: los más baratos
-  let t=suelto+recargo+tc*PRECIO_3_CAMISAS+tp*PRECIO_3_POLOS+rc*34.99+sueltos.reduce((x,y)=>x+y,0)+g.rayada.n*39.90+costoGM(kits);
+  let t=suelto+recargo+tc*PRECIO_3_CAMISAS+tp*PRECIO_3_POLOS+rc*34.99+sueltos.reduce((x,y)=>x+y,0)+g.rayada.n*39.90+best.c;
   if(tc) promos.push(`3 camisas formales por $95${tc>1?' ×'+tc:''}`);
   if(tp) promos.push(`3 polos por $69,99${tp>1?' ×'+tp:''}`);
   if(tg) promos.push(`3 gorras por $39${tg>1?' ×'+tg:''}`);
